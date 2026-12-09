@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 
 export type Theme = 'dark' | 'light';
 
-const STORAGE_KEY = 'portfolio-theme';
+const STORAGE_KEY = 'africa-portfolio-theme';
 
 export function useTheme() {
   const [theme, setTheme] = useState<Theme>(() => {

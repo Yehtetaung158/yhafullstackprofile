@@ -1,7 +1,6 @@
 import { Footer } from './components/layout/Footer';
 import { Navbar } from './components/layout/Navbar';
 import { useTheme } from './hooks/useTheme';
-import { About } from './sections/About';
 import { Contact } from './sections/Contact';
 import { Experience } from './sections/Experience';
 import { Hero } from './sections/Hero';
@@ -15,15 +14,18 @@ export function App() {
     <div className="min-h-screen overflow-x-clip bg-[var(--bg-primary)] text-[var(--text-primary)]">
       <Navbar theme={theme} onToggleTheme={toggleTheme} />
       <main className="relative">
-        <Hero />
+        <Hero theme={theme} />
         <div className="relative z-10 border-t border-[var(--border-subtle)] bg-[var(--bg-primary)]">
           <Projects />
           <div className="relative z-10 bg-[var(--bg-primary)] lg:-mt-[calc(165vh-4rem)]">
             <Skills />
-            <About />
-            <Experience />
-            <Contact />
-            <Footer />
+            <div className="relative z-10 bg-[var(--bg-primary)] lg:-mt-[calc(165vh-4rem)]">
+              <Experience />
+              <div className="relative z-20 flex flex-col justify-between border-t border-[var(--border-subtle)] bg-[var(--bg-primary)] lg:-mt-[100vh] lg:min-h-[calc(100vh-4rem)]">
+                <Contact />
+                <Footer />
+              </div>
+            </div>
           </div>
         </div>
       </main>

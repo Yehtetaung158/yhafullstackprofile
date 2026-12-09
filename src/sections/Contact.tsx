@@ -23,13 +23,18 @@ export function Contact() {
     <section id="contact" className="scroll-mt-20 py-20 md:py-28">
       <Container>
         <SectionHeading
-          eyebrow="05 / Contact"
+          eyebrow="04 / Contact"
           title="Let's Work Together"
           watermark="CONTACT"
           subtitle="Open to frontend developer roles, technical interviews, and product collaborations."
         />
 
-        <Card className="p-6 sm:p-10">
+        <Card className="relative overflow-hidden p-6 sm:p-10">
+          <div
+            aria-hidden="true"
+            className="absolute top-0 left-0 h-[3px] w-full"
+            style={{ background: 'var(--africa-stripe)' }}
+          />
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
             <div className="max-w-xl">
               <p className="text-base leading-relaxed text-[var(--text-secondary)]">

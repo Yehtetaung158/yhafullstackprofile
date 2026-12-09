@@ -10,7 +10,6 @@ import { ThemeToggle } from './ThemeToggle';
 const navLinks = [
   { id: 'projects', label: 'Projects' },
   { id: 'skills', label: 'Skills' },
-  { id: 'about', label: 'About' },
   { id: 'experience', label: 'Experience' },
   { id: 'contact', label: 'Contact' },
 ];
@@ -62,23 +61,28 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
 
               <a
                 href="#hero"
-                className="font-display text-2xl font-black uppercase tracking-wider text-[var(--text-primary)]"
+                className="text-africa-gradient font-display text-2xl font-black uppercase tracking-wider"
               >
                 {profile.brandMark}
               </a>
             </div>
 
             <ul className="hidden items-center gap-7 lg:flex">
-              {navLinks.map((link) => {
+              {navLinks.map((link, idx) => {
                 const isActive = activeId === link.id;
+                const inactiveColors = [
+                  'text-[var(--text-green-soft)] hover:text-[var(--accent-primary)]',
+                  'text-[var(--text-yellow-soft)] hover:text-[var(--accent-coral)]',
+                  'text-[var(--text-red-soft)] hover:text-[var(--accent-primary)]',
+                ];
                 return (
                   <li key={link.id}>
                     <a
                       href={`#${link.id}`}
                       className={`font-heading text-xs font-bold uppercase tracking-[0.18em] transition-colors duration-150 ${
                         isActive
-                          ? 'text-[var(--accent-primary)]'
-                          : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                          ? 'text-[var(--accent-primary)] underline decoration-2 underline-offset-4'
+                          : inactiveColors[idx % inactiveColors.length]
                       }`}
                     >
                       {link.label}

@@ -5,6 +5,7 @@ import { Badge } from '../components/ui/Badge';
 import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
 import { profile, type SocialLink } from '../data/profile';
+import type { Theme } from '../hooks/useTheme';
 
 function renderSocialIcon(icon: SocialLink['icon']) {
   switch (icon) {
@@ -17,7 +18,7 @@ function renderSocialIcon(icon: SocialLink['icon']) {
   }
 }
 
-export function Hero() {
+export function Hero({ theme }: { theme: Theme }) {
   const sectionRef = useRef<HTMLElement>(null);
   const [scrollProgress, setScrollProgress] = useState(0);
 
@@ -55,28 +56,34 @@ export function Hero() {
     <section
       ref={sectionRef}
       id="hero"
+      style={{ background: 'var(--bg-hero-africa)' }}
       className="relative overflow-hidden pt-10 pb-14 md:sticky md:top-16 md:z-0 md:flex md:min-h-[calc(100vh-4rem)] md:flex-col md:justify-center md:pt-12 md:pb-16"
     >
       {/* Atmospheric portrait backdrop + Africa radial glow */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute inset-0" style={{ background: 'var(--hero-glow)' }} />
         <img
-          src={profile.heroImage}
+          src={profile.heroImages[theme]}
           alt=""
-          className="h-full w-full object-cover object-[75%_20%] opacity-30 sm:opacity-45 lg:opacity-75 transition-transform duration-150 ease-out"
+          className="h-full w-full object-cover object-[74%_12%] opacity-60 brightness-105 contrast-105 sm:opacity-80 lg:opacity-95 transition-transform duration-150 ease-out"
           style={{ transform: `scale(${1 + scrollProgress * 0.05})` }}
+        />
+        <div
+          className={`absolute inset-0 opacity-75 ${
+            theme === 'dark' ? 'mix-blend-screen' : 'mix-blend-multiply'
+          }`}
+          style={{ background: 'var(--hero-glow)' }}
         />
         <div
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(90deg, var(--bg-primary) 0%, var(--bg-primary) 38%, var(--hero-scrim-end) 100%)',
+              'linear-gradient(90deg, var(--bg-primary) 0%, var(--hero-scrim-mid) 36%, var(--hero-scrim-end) 72%)',
           }}
         />
         <div
           className="absolute inset-0"
           style={{
-            background: 'linear-gradient(180deg, transparent 50%, var(--bg-primary) 100%)',
+            background: 'linear-gradient(180deg, transparent 74%, var(--bg-primary) 100%)',
           }}
         />
       </div>
@@ -92,22 +99,22 @@ export function Hero() {
         >
           <div className="relative flex flex-col justify-between gap-10 lg:flex-row lg:items-end">
             <div className="max-w-3xl">
-              <Badge variant="accent" className="mb-5">
+              <Badge variant="cyan" className="mb-5">
                 {profile.availabilityStatus}
               </Badge>
 
-              <p className="font-heading text-xs font-semibold uppercase tracking-[0.42em] text-[var(--text-secondary)] sm:text-sm">
+              <p className="font-heading text-xs font-semibold uppercase tracking-[0.42em] text-[var(--text-green-soft)] sm:text-sm">
                 {profile.spacedFirstName}
               </p>
 
               <h1 className="mt-2 font-display text-[clamp(3.25rem,8vw,6.25rem)] font-black uppercase leading-[0.88] tracking-tight">
-                FRONTEND{' '}
+                <span className="text-africa-gradient">FRONTEND</span>{' '}
                 <span className="block text-[var(--accent-primary)]">
                   {profile.heroSurnameOrRole}
                 </span>
               </h1>
 
-              <p className="mt-5 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
+              <p className="mt-5 max-w-2xl text-base leading-relaxed text-[var(--text-yellow-soft)] sm:text-lg">
                 {profile.heroSummary}
               </p>
 
@@ -151,7 +158,7 @@ export function Hero() {
               aria-hidden="true"
               className="pointer-events-none hidden select-none lg:block lg:text-right"
             >
-              <span className="font-display text-[11rem] font-black leading-none text-stroke-pink opacity-35">
+              <span className="font-display text-[11rem] font-black leading-none text-stroke-coral opacity-30">
                 {profile.heroWatermark}
               </span>
             </div>
@@ -171,20 +178,27 @@ export function Hero() {
                 'text-[var(--accent-coral)]',
               ];
 
+              const cardBorderColors = [
+                'border-[var(--accent-cyan)]/60',
+                'border-[var(--accent-primary)]/85 shadow-xl md:scale-[1.04]',
+                'border-[var(--accent-coral)]/60',
+              ];
+
+              const titleColors = [
+                'text-[var(--text-green-soft)]',
+                'text-[var(--accent-primary)]',
+                'text-[var(--text-red-soft)]',
+              ];
+
               return (
                 <Card
                   key={card.id}
                   variant="glass"
-                  className={`relative p-5 text-center ${
-                    card.featured
-                      ? 'border-[var(--accent-primary)]/70 shadow-xl md:scale-[1.04]'
-                      : ''
-                  }`}
+                  className={`relative p-5 text-center ${cardBorderColors[idx % cardBorderColors.length]}`}
                 >
                   <div
-                    className={`mx-auto -mt-9 mb-3 w-26 rounded-[5px] px-3 py-1.5 text-[var(--on-accent)] shadow-md ${
-                      badgeColors[idx % badgeColors.length]
-                    }`}
+                    className={`mx-auto -mt-9 mb-3 w-26 rounded-[5px] px-3 py-1.5 text-[var(--on-accent)] shadow-md ${badgeColors[idx % badgeColors.length]
+                      }`}
                   >
                     <p className="font-display text-3xl font-black leading-none text-[var(--on-accent)]">
                       {card.dayOrCode}
@@ -195,19 +209,23 @@ export function Hero() {
                   </div>
 
                   <p
-                    className={`font-heading text-xs font-bold uppercase tracking-[0.22em] ${
-                      tagColors[idx % tagColors.length]
-                    }`}
+                    className={`font-heading text-xs font-bold uppercase tracking-[0.22em] ${tagColors[idx % tagColors.length]
+                      }`}
                   >
                     {card.tag}
                   </p>
-                  <h2 className="mt-1.5 font-heading text-lg font-extrabold uppercase tracking-tight">
+                  <h2
+                    className={`mt-1.5 font-heading text-lg font-extrabold uppercase tracking-tight ${titleColors[idx % titleColors.length]
+                      }`}
+                  >
                     {card.title}
                   </h2>
-                  <p className="mt-1 text-sm font-medium text-[var(--text-secondary)]">
+                  <p className="mt-1 text-sm font-medium text-[var(--text-yellow-soft)]">
                     {card.subtitle}
                   </p>
-                  <p className="mt-2.5 font-mono text-xs text-[var(--text-muted)]">{card.meta}</p>
+                  <p className="mt-2.5 font-mono text-xs text-[var(--text-green-soft)]">
+                    {card.meta}
+                  </p>
                 </Card>
               );
             })}

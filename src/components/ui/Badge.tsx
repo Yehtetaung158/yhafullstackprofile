@@ -22,9 +22,8 @@ export function Badge({ variant = 'default', children, className = '' }: BadgePr
     <span className={`${base} ${styleMap[variant]} ${className}`}>
       {variant !== 'default' && (
         <span
-          className={`h-2 w-2 rounded-full ${
-            variant === 'cyan' ? 'bg-[var(--accent-cyan)]' : 'bg-[var(--accent-primary)]'
-          }`}
+          className={`h-2 w-2 rounded-full ${variant === 'cyan' ? 'bg-[var(--accent-cyan)]' : 'bg-[var(--accent-primary)]'
+            }`}
           aria-hidden="true"
         />
       )}

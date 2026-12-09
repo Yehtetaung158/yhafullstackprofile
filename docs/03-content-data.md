@@ -9,7 +9,7 @@
 - **Availability Status**: `Available for Frontend / React roles`
 - **Email**: `[your.email@example.com]`
 - **Resume File Path**: `/resume/YeHtetAung-CV.pdf`
-- **Hero Visual**: `/images/profile/hero-visual.jpg`
+- **Hero Visuals**: Dark `/images/profile/hero-visual.jpeg`; light `/images/profile/hero-visual-white.jpeg`
 - **About Visual**: `/images/profile/about-brand.jpg`
 - **Social Links**:
   - GitHub: `https://github.com/yourusername`

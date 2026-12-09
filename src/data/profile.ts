@@ -33,7 +33,10 @@ export interface ProfileData {
   availabilityStatus: string;
   email: string;
   resumeUrl: string;
-  heroImage: string;
+  heroImages: {
+    dark: string;
+    light: string;
+  };
   aboutImage: string;
   spotlightCards: SpotlightCard[];
   aboutTitle: string;
@@ -56,7 +59,10 @@ export const profile: ProfileData = {
   availabilityStatus: 'Available for Frontend / React Roles',
   email: 'hello@yehtetaung.dev',
   resumeUrl: '/resume/YeHtetAung-CV.pdf',
-  heroImage: '/images/profile/hero-visual.jpg',
+  heroImages: {
+    dark: '/images/profile/hero-visual.jpeg',
+    light: '/images/profile/hero-visual-white.jpeg',
+  },
   aboutImage: '/images/profile/about-brand.jpg',
   spotlightCards: [
     {

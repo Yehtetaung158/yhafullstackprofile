@@ -18,15 +18,15 @@ export function SectionHeading({ eyebrow, title, watermark, subtitle }: SectionH
       )}
       <div className="relative z-10">
         {eyebrow && (
-          <p className="mb-2 font-heading text-xs font-bold uppercase tracking-[0.28em] text-[var(--accent-primary)]">
+          <p className="mb-2 font-heading text-xs font-bold uppercase tracking-[0.28em] text-[var(--accent-cyan)]">
             {eyebrow}
           </p>
         )}
-        <h2 className="font-heading text-3xl font-extrabold uppercase tracking-tight sm:text-5xl">
+        <h2 className="text-africa-gradient font-heading text-3xl font-extrabold uppercase tracking-tight sm:text-5xl">
           {title}
         </h2>
         {subtitle && (
-          <p className="mt-3 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)]">
+          <p className="mt-3 max-w-2xl text-base leading-relaxed text-[var(--text-yellow-soft)]">
             {subtitle}
           </p>
         )}

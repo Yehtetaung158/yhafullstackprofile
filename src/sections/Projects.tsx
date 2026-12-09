@@ -273,13 +273,11 @@ export function Projects() {
                       onClick={() => setActiveIndex(index)}
                       aria-label={`Select ${project.title}`}
                       aria-pressed={isFocused}
-                      className={`group absolute top-1/2 left-0 overflow-hidden rounded-[16px] text-left transition-all duration-500 ease-out cursor-pointer ${
-                        slot.widthClass
-                      } ${
-                        isFocused
+                      className={`group absolute top-1/2 left-0 overflow-hidden rounded-[16px] text-left transition-all duration-500 ease-out cursor-pointer ${slot.widthClass
+                        } ${isFocused
                           ? 'border-2 border-[var(--accent-primary)] shadow-xl'
                           : 'border border-[var(--border-subtle)] hover:border-[var(--accent-primary)]/70'
-                      }`}
+                        }`}
                       style={{
                         height: `${slot.height}px`,
                         zIndex: slot.zIndex,
@@ -295,9 +293,8 @@ export function Projects() {
                         }}
                       >
                         <span
-                          className={`truncate font-heading font-bold uppercase tracking-tight text-white ${
-                            isFocused ? 'text-sm' : 'text-[11px]'
-                          }`}
+                          className={`truncate font-heading font-bold uppercase tracking-tight text-white ${isFocused ? 'text-sm' : 'text-[11px]'
+                            }`}
                         >
                           {project.title}
                         </span>
@@ -373,11 +370,10 @@ export function Projects() {
                         role="tab"
                         aria-selected={isSelected}
                         onClick={() => handleCategoryChange(category)}
-                        className={`rounded-[5px] border px-3.5 py-1.5 font-heading text-xs font-bold uppercase tracking-wider transition-colors duration-200 cursor-pointer ${
-                          isSelected
-                            ? 'border-[var(--accent-primary)] bg-[var(--accent-primary)] text-[var(--on-accent)]'
-                            : 'border-[var(--border-subtle)] bg-[var(--bg-secondary)] text-[var(--text-secondary)] hover:border-[var(--accent-navy)] hover:bg-[var(--accent-navy)] hover:text-white'
-                        }`}
+                        className={`rounded-[5px] border px-3.5 py-1.5 font-heading text-xs font-bold uppercase tracking-wider transition-colors duration-200 cursor-pointer ${isSelected
+                          ? 'border-[var(--accent-primary)] bg-[var(--accent-primary)] text-[var(--on-accent)]'
+                          : 'border-[var(--border-subtle)] bg-[var(--bg-secondary)] text-[var(--text-secondary)] hover:border-[var(--accent-navy)] hover:bg-[var(--accent-navy)] hover:text-white'
+                          }`}
                       >
                         {category}
                       </button>
