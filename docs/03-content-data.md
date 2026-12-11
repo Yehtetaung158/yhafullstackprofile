@@ -11,6 +11,8 @@
 - **Resume File Path**: `/resume/YeHtetAung-CV.pdf`
 - **Hero Visuals**: Dark `/images/profile/hero-visual.jpeg`; light `/images/profile/hero-visual-white.jpeg`
 - **About Visual**: `/images/profile/about-brand.jpg`
+- **Skills Background**: `/images/profile/animation_girl.jpg`
+- **Skills Brand Text**: `YHAUNG.DEV`
 - **Social Links**:
   - GitHub: `https://github.com/yourusername`
   - LinkedIn: `https://linkedin.com/in/yourusername`
@@ -84,3 +86,8 @@
 - **Styling & UI**: `Tailwind CSS`, `Responsive Design`, `CSS Grid & Flexbox`
 - **State & Networking**: `Context API`, `Zustand`, `TanStack Query`, `REST APIs`
 - **Tooling & Deployment**: `Git`, `GitHub`, `Vite`, `Figma`, `Vercel`, `Netlify`
+
+## 6. Hero Interlude
+- **Label**: `မြန်မာ့စကားပုံ`
+- **Proverb**: `ပညာရွှေအိုး၊ လူမခိုး`
+- **Explanation**: `ပညာဟာ ဘယ်သူမှ ခိုးယူလို့မရတဲ့ အဖိုးတန်ဆုံး ရတနာပါ။`

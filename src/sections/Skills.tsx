@@ -1,132 +1,121 @@
 import { useEffect, useRef, useState } from 'react';
-import { Container } from '../components/layout/Container';
-import { Card } from '../components/ui/Card';
-import { skillTiles, type SkillAccent, type SkillTile } from '../data/skills';
+import { ChevronRight } from 'lucide-react';
+import {
+  experienceHighlights,
+  type ExperienceHighlightAccent,
+} from '../data/experience';
 
-const ORIGIN_X = 50;
-const ORIGIN_Y = 88;
+const BRAND_LETTERS = ['Y', 'H', 'A', 'U', 'N', 'G', '.', 'D', 'E', 'V'];
 
-const accentTileStyles: Record<SkillAccent, string> = {
-  pink: 'border-[var(--accent-primary)] bg-[var(--accent-primary)]/12 hover:bg-[var(--accent-primary)]/22',
-  cyan: 'border-[var(--accent-cyan)] bg-[var(--accent-cyan)]/14 hover:bg-[var(--accent-cyan)]/25',
-  coral: 'border-[var(--accent-coral)] bg-[var(--accent-coral)]/14 hover:bg-[var(--accent-coral)]/25',
-  neutral: 'border-[var(--border-subtle)] bg-[var(--bg-secondary)] hover:border-[var(--accent-primary)]',
-};
-
-const accentDotColors: Record<SkillAccent, string> = {
-  pink: 'bg-[var(--accent-primary)]',
-  cyan: 'bg-[var(--accent-cyan)]',
-  coral: 'bg-[var(--accent-coral)]',
-  neutral: 'bg-[var(--text-secondary)]',
-};
+function clamp(value: number, min: number, max: number): number {
+  return Math.min(Math.max(value, min), max);
+}
 
 function easeOutCubic(t: number): number {
   return 1 - Math.pow(1 - t, 3);
 }
 
+const experienceAccentClasses: Record<
+  ExperienceHighlightAccent,
+  { border: string; text: string; dot: string }
+> = {
+  green: {
+    border: 'border-l-[#0f5132]',
+    text: 'text-[#0f5132]',
+    dot: 'bg-[#0f5132]',
+  },
+  yellow: {
+    border: 'border-l-[#111208]',
+    text: 'text-[#111208]',
+    dot: 'bg-[#111208]',
+  },
+  red: {
+    border: 'border-l-[#842029]',
+    text: 'text-[#842029]',
+    dot: 'bg-[#842029]',
+  },
+};
+
 export function Skills() {
-  const [activeTile, setActiveTile] = useState<SkillTile>(
-    () => skillTiles.find((t) => t.id === 'react') ?? skillTiles[0]
-  );
   const sectionRef = useRef<HTMLElement>(null);
-  const contentRef = useRef<HTMLDivElement>(null);
-  const headerRef = useRef<HTMLDivElement>(null);
-  const captionRef = useRef<HTMLDivElement>(null);
-  const tileRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const containerRef = useRef<HTMLHeadingElement>(null);
+  const letterRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  const experiencePanelRef = useRef<HTMLDivElement>(null);
+  const [selectedExperienceId, setSelectedExperienceId] = useState(
+    experienceHighlights[0]?.id ?? ''
+  );
+  const selectedExperience = experienceHighlights.find(
+    (item) => item.id === selectedExperienceId
+  );
 
   useEffect(() => {
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    const applyTileState = (enterProgress: number, exitProgress: number) => {
-      const easedEnter = easeOutCubic(enterProgress);
-      const easedExit = easeOutCubic(exitProgress);
-      const enterOpacity = Math.min(enterProgress * 1.45, 1);
-      const exitOpacity = exitProgress <= 0.25 ? 1 : Math.max(1 - (exitProgress - 0.25) / 0.55, 0);
-      const overallOpacity = enterOpacity * exitOpacity;
-
-      if (contentRef.current) {
-        contentRef.current.style.opacity = enterOpacity.toFixed(3);
-        contentRef.current.style.pointerEvents = overallOpacity < 0.12 ? 'none' : '';
-      }
-
-      const chromeOpacity = Math.max(1 - exitProgress * 2.4, 0);
-      const chromeShiftY = -(easedExit * 48);
-
-      if (headerRef.current) {
-        headerRef.current.style.opacity = chromeOpacity.toFixed(3);
-        headerRef.current.style.transform =
-          exitProgress > 0 ? `translate3d(0, ${chromeShiftY.toFixed(1)}px, 0)` : '';
-      }
-
-      if (captionRef.current) {
-        captionRef.current.style.opacity = chromeOpacity.toFixed(3);
-        captionRef.current.style.transform =
-          exitProgress > 0 ? `translate3d(0, ${chromeShiftY.toFixed(1)}px, 0)` : '';
-      }
-
-      const enterScale = 0.35 + 0.65 * easedEnter;
-
-      skillTiles.forEach((tile, index) => {
-        const el = tileRefs.current[index];
-        if (!el) return;
-
-        const baseX = ORIGIN_X + (tile.xPercent - ORIGIN_X) * easedEnter;
-        const baseY = ORIGIN_Y + (tile.yPercent - ORIGIN_Y) * easedEnter;
-
-        const dirX = tile.xPercent < 50 ? -1 : 1;
-        const spreadFactor = Math.abs(tile.xPercent - 50) / 40 + 0.4;
-        const scatterX = dirX * (26 + spreadFactor * 30) * easedExit;
-        const scatterY = -(28 + (100 - tile.yPercent) * 0.42) * easedExit;
-        const currentX = baseX + scatterX;
-        const currentY = baseY + scatterY;
-        const currentRot = tile.tiltDeg + dirX * 26 * easedExit;
-        const currentScale = enterScale * (1 - easedExit * 0.24);
-
-        el.style.left = `${currentX.toFixed(2)}%`;
-        el.style.top = `${currentY.toFixed(2)}%`;
-        el.style.opacity = overallOpacity.toFixed(3);
-        el.style.transform = `translate(-50%, -50%) rotate(${currentRot.toFixed(1)}deg) scale(${currentScale.toFixed(4)})`;
-      });
-    };
-
-    if (prefersReducedMotion) {
-      applyTileState(1, 0);
-      return;
-    }
-
     let frameId = 0;
 
-    const updateFromScroll = () => {
-      if (window.innerWidth < 1024) {
-        applyTileState(1, 0);
-        return;
-      }
-
+    const updateAnimation = () => {
       const sectionEl = sectionRef.current;
-      if (!sectionEl) return;
-
-      const navbarHeight = 64;
-      const enterPx = Math.max(window.innerHeight * 0.65, 1);
-      const dwellPx = window.innerHeight * 0.45;
-      const exitPx = Math.max(window.innerHeight * 0.65, 1);
+      const containerEl = containerRef.current;
+      if (!sectionEl || !containerEl) return;
 
       const rect = sectionEl.getBoundingClientRect();
-      const scrolledPx = Math.max(navbarHeight - rect.top, 0);
+      const viewportHeight = window.innerHeight;
+      const stickyHeight = Math.max(viewportHeight, 1);
+      const stickyTravel = Math.max(rect.height - stickyHeight, 1);
 
-      const enterProgress = Math.min(scrolledPx / enterPx, 1);
-      const exitStartPx = enterPx + dwellPx;
-      const exitProgress =
-        scrolledPx > exitStartPx ? Math.min((scrolledPx - exitStartPx) / exitPx, 1) : 0;
+      const animationStartTop = viewportHeight * 0.65;
+      const animationEndTop = -stickyTravel;
+      const progress = clamp(
+        (animationStartTop - rect.top) / Math.max(animationStartTop - animationEndTop, 1),
+        0,
+        1
+      );
 
-      applyTileState(enterProgress, exitProgress);
+      // 1) စာသား စပေါ်ကတည်းက solid (opacity: 1) နဲ့ ဝင်လာပြီး ကြီးလာမယ်
+      const enterProgress = easeOutCubic(clamp(progress / 0.65, 0, 1));
+      const baseTranslateX = 32 * (1 - enterProgress) - 8 * clamp((progress - 0.35) / 0.45, 0, 1);
+      const baseScale = 0.55 + Math.pow(enterProgress, 1.4) * 5.2;
+
+      containerEl.style.opacity = '1';
+      containerEl.style.transform = `translate3d(calc(-50% + ${baseTranslateX.toFixed(2)}vw), -50%, 0) scale(${baseScale.toFixed(3)})`;
+
+      // 2) စာလုံးတွေ တစ်ခုနဲ့တစ်ခု ကြီးလာပြီး ကပ်သွားမယ်
+      const centerIndex = (BRAND_LETTERS.length - 1) / 2;
+
+      letterRefs.current.forEach((el, idx) => {
+        if (!el) return;
+
+        const staggerOffset = Math.abs(idx - centerIndex) * 0.035;
+        const localGrow = easeOutCubic(
+          clamp((progress - (0.45 + staggerOffset)) / 0.42, 0, 1)
+        );
+
+        const mergeProgress = easeOutCubic(clamp((progress - 0.52) / 0.36, 0, 1));
+        const distanceFromCenter = idx - centerIndex;
+        const closeShiftVw = -distanceFromCenter * mergeProgress * 4.2;
+
+        const letterScale = 1 + localGrow * 2.6;
+        el.style.opacity = '1';
+        el.style.transform = `translate3d(${closeShiftVw.toFixed(2)}vw, 0, 0) scale(${letterScale.toFixed(3)})`;
+      });
+
+      // 3) Brand reveal နောက်ဆုံးမှာ experience section ပေါ်လာမယ်
+      const panelProgress = easeOutCubic(clamp((progress - 0.8) / 0.2, 0, 1));
+      if (experiencePanelRef.current) {
+        const panelReady = panelProgress > 0.9;
+        experiencePanelRef.current.style.opacity = panelProgress.toFixed(3);
+        experiencePanelRef.current.style.transform =
+          `translate3d(0, ${(1 - panelProgress) * 20}px, 0)`;
+        experiencePanelRef.current.style.pointerEvents = panelReady ? 'auto' : 'none';
+        experiencePanelRef.current.setAttribute('aria-hidden', String(!panelReady));
+        experiencePanelRef.current.toggleAttribute('inert', !panelReady);
+      }
     };
 
     const handleScroll = () => {
       cancelAnimationFrame(frameId);
-      frameId = window.requestAnimationFrame(updateFromScroll);
+      frameId = window.requestAnimationFrame(updateAnimation);
     };
 
-    updateFromScroll();
+    updateAnimation();
     window.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('resize', handleScroll, { passive: true });
 
@@ -140,109 +129,172 @@ export function Skills() {
   return (
     <section
       ref={sectionRef}
-      className="relative z-20 py-16 md:py-24 lg:py-0 lg:min-h-[calc(275vh-4rem)]"
+      className="relative z-20 min-h-[calc(280vh-4rem)] lg:min-h-[calc(350vh-4rem)]"
     >
-      {/* Anchor positioned right where Projects finishes splitting */}
       <span
         id="skills"
         aria-hidden="true"
         className="pointer-events-none absolute top-0 left-0 h-px w-px scroll-mt-20 lg:top-[65vh] lg:scroll-mt-16"
       />
 
-      <div className="lg:sticky lg:top-16 lg:flex lg:h-[calc(100vh-4rem)] lg:flex-col lg:justify-center lg:overflow-hidden">
-        <div ref={contentRef}>
-          <Container>
-            <div ref={headerRef} className="flex flex-col items-center text-center will-change-transform">
-              <p className="font-heading text-xs font-bold uppercase tracking-[0.28em] text-[var(--accent-primary)]">
-                02 / Tech Stack
-              </p>
-              <h2 className="mt-1.5 font-heading text-3xl font-extrabold uppercase tracking-tight sm:text-4xl">
-                Skills &amp; Tools
-              </h2>
-            </div>
+      <div className="sticky top-0 flex h-screen w-full items-center justify-center overflow-hidden bg-[var(--projects-accent)]">
+        {/* Background Photo */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
+          <img
+            src="/images/profile/animation_girl.jpg"
+            alt=""
+            loading="lazy"
+            className="h-full w-full object-cover object-[center_38%]"
+          />
+        </div>
 
-            {/* Desktop Constellation Canvas matching wireframe 2 */}
-            <div
-              className="relative mx-auto mt-2 hidden h-[min(460px,56vh)] w-full max-w-[920px] select-none lg:block"
-              aria-label="Interactive skills constellation"
+        {/* Solid Letters growing & closing in toward each other */}
+        <h2
+          ref={containerRef}
+          aria-label={BRAND_LETTERS.join('')}
+          style={{
+            opacity: 1,
+            transform: 'translate3d(calc(-50% + 32vw), -50%, 0) scale(0.55)',
+          }}
+          className="pointer-events-none absolute left-1/2 top-1/2 z-10 flex items-center whitespace-nowrap font-display text-[clamp(2.5rem,11vw,10rem)] font-black uppercase leading-none tracking-[0.04em] text-[var(--projects-accent)] will-change-transform"
+        >
+          {BRAND_LETTERS.map((char, idx) => (
+            <span
+              key={`${char}-${idx}`}
+              ref={(node) => {
+                letterRefs.current[idx] = node;
+              }}
+              style={{ opacity: 1 }}
+              className="inline-block origin-center will-change-transform"
             >
-              {skillTiles.map((tile, index) => {
-                const isSelected = activeTile.id === tile.id;
+              {char}
+            </span>
+          ))}
+        </h2>
 
-                return (
-                  <button
-                    key={tile.id}
-                    ref={(el) => {
-                      tileRefs.current[index] = el;
-                    }}
-                    type="button"
-                    onMouseEnter={() => setActiveTile(tile)}
-                    onFocus={() => setActiveTile(tile)}
-                    onClick={() => setActiveTile(tile)}
-                    aria-label={`${tile.name} — ${tile.category}`}
-                    aria-pressed={isSelected}
-                    style={{
-                      width: `${tile.width}px`,
-                      height: `${tile.height}px`,
-                      left: `${tile.xPercent}%`,
-                      top: `${tile.yPercent}%`,
-                      transform: `translate(-50%, -50%) rotate(${tile.tiltDeg}deg)`,
-                    }}
-                    className={`group absolute flex items-center justify-center rounded-[16px] border-2 shadow-sm transition-colors duration-200 cursor-pointer ${accentTileStyles[tile.accent]
-                      } ${isSelected
-                        ? 'z-30 ring-2 ring-[var(--accent-primary)]/60'
-                        : 'z-10'
+        {/* Clean flat editorial layout on main section background */}
+        <div className="pointer-events-none absolute inset-x-0 top-1/2 z-20 mx-auto w-full max-w-6xl -translate-y-1/2 px-6 sm:px-10 lg:px-14">
+          <div
+            ref={experiencePanelRef}
+            role="region"
+            aria-labelledby="skills-experience-title"
+            aria-hidden="true"
+            style={{
+              opacity: 0,
+              transform: 'translate3d(0, 20px, 0)',
+              pointerEvents: 'none',
+            }}
+            className="pointer-events-auto max-h-[calc(100vh-4rem)] overflow-y-auto text-[#111208] will-change-transform"
+          >
+            <header className="flex items-end justify-between gap-4 border-b border-black/15 pb-4 sm:pb-5">
+              <div>
+                {/* <p className="font-heading text-[10px] font-bold uppercase tracking-[0.28em] text-black/65 sm:text-xs">
+                  Selected Work &amp; Experience
+                </p> */}
+                <h2
+                  id="skills-experience-title"
+                  className="mt-1 font-heading text-2xl font-extrabold uppercase tracking-tight text-[#111208] sm:text-3xl"
+                >
+                  Experience
+                </h2>
+              </div>
+              {/* <span className="font-mono text-xs text-black/65">
+                {String(experienceHighlights.length).padStart(2, '0')} roles
+              </span> */}
+            </header>
+
+            <div className="grid md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+              <div
+                role="group"
+                aria-label="Experience list"
+                className="border-b border-black/15 md:border-r md:border-b-0"
+              >
+                {experienceHighlights.map((item, index) => {
+                  const isSelected = selectedExperienceId === item.id;
+                  const accent = experienceAccentClasses[item.accent];
+
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      aria-pressed={isSelected}
+                      aria-controls="skills-experience-detail"
+                      onClick={() => setSelectedExperienceId(item.id)}
+                      className={`group flex w-full items-center justify-between gap-3 border-b border-black/15 border-l-2 px-2 py-3.5 text-left transition-colors last:border-b-0 sm:px-4 sm:py-4 cursor-pointer ${
+                        isSelected
+                          ? `${accent.border} bg-black/5`
+                          : 'border-l-transparent hover:bg-black/[0.03]'
                       }`}
-                  >
-                    <div
-                      style={{ transform: `rotate(${-tile.tiltDeg}deg)` }}
-                      className="flex flex-col items-center justify-center px-2 text-center"
                     >
-                      <span
-                        className={`mb-1 h-1.5 w-1.5 rounded-full ${accentDotColors[tile.accent]}`}
-                        aria-hidden="true"
-                      />
-                      <span className="font-heading text-xs font-extrabold uppercase tracking-wider text-[var(--text-primary)]">
-                        {tile.shortLabel}
+                      <span className="min-w-0">
+                        <span className="block font-mono text-[9px] uppercase tracking-[0.14em] text-black/60 sm:text-[10px]">
+                          {String(index + 1).padStart(2, '0')} / {item.company}
+                        </span>
+                        <span
+                          className={`mt-1 block font-heading text-xs font-bold leading-snug sm:text-sm ${
+                            isSelected ? accent.text : 'text-[#111208]'
+                          }`}
+                        >
+                          {item.role}
+                        </span>
                       </span>
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
+                      <ChevronRight
+                        aria-hidden="true"
+                        className={`h-4 w-4 shrink-0 transition-transform ${
+                          isSelected
+                            ? `${accent.text} translate-x-0.5`
+                            : 'text-black/50'
+                        }`}
+                      />
+                    </button>
+                  );
+                })}
+              </div>
 
-            {/* Active skill caption bar (Desktop) */}
-            <div
-              ref={captionRef}
-              className="mx-auto mt-2 hidden max-w-xl items-center justify-center gap-3 rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-5 py-2 text-center will-change-transform lg:flex"
-            >
-              <span className="font-heading text-xs font-extrabold uppercase tracking-wider text-[var(--accent-primary)]">
-                {activeTile.name}
-              </span>
-              <span className="text-xs text-[var(--text-muted)]">·</span>
-              <span className="text-xs text-[var(--text-secondary)]">{activeTile.summary}</span>
-            </div>
-
-            {/* Mobile & Tablet Grid (< lg) */}
-            <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:hidden">
-              {skillTiles.map((tile) => (
-                <Card key={tile.id} className="p-4">
-                  <div className="flex items-center gap-2">
-                    <span
-                      className={`h-2 w-2 rounded-full ${accentDotColors[tile.accent]}`}
-                      aria-hidden="true"
-                    />
-                    <span className="font-heading text-sm font-extrabold uppercase tracking-tight">
-                      {tile.name}
-                    </span>
-                  </div>
-                  <p className="mt-1 font-mono text-[11px] text-[var(--text-muted)]">
-                    {tile.category}
+              {selectedExperience && (
+                <article
+                  id="skills-experience-detail"
+                  aria-live="polite"
+                  className="flex min-h-56 flex-col justify-center py-5 md:px-7 lg:px-9"
+                >
+                  <p
+                    className={`font-mono text-[10px] font-bold uppercase tracking-[0.22em] ${experienceAccentClasses[selectedExperience.accent].text}`}
+                  >
+                    {selectedExperience.company}
                   </p>
-                </Card>
-              ))}
+                  <h3 className="mt-2 font-heading text-xl font-extrabold leading-tight text-[#111208] sm:text-2xl">
+                    {selectedExperience.role}
+                  </h3>
+                  <p className="mt-4 max-w-xl text-sm leading-relaxed text-black/80 sm:text-base">
+                    {selectedExperience.summary}
+                  </p>
+                  {selectedExperience.details.length > 0 && (
+                    <ul className="mt-4 space-y-2 text-sm leading-relaxed text-black/80">
+                      {selectedExperience.details.map((detail) => (
+                        <li key={detail} className="flex gap-2.5">
+                          <span
+                            aria-hidden="true"
+                            className={`mt-2 h-1.5 w-1.5 shrink-0 rounded-full ${experienceAccentClasses[selectedExperience.accent].dot}`}
+                          />
+                          <span>{detail}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  <ul className="mt-5 flex flex-wrap gap-2">
+                    {selectedExperience.tags.map((tag) => (
+                      <li
+                        key={tag}
+                        className="rounded-full border border-black/20 px-3 py-1 font-mono text-[10px] text-[#111208]"
+                      >
+                        {tag}
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              )}
             </div>
-          </Container>
+          </div>
         </div>
       </div>
     </section>

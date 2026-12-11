@@ -19,6 +19,8 @@
 - `--text-secondary`: `#E5E5E5` (body copy)
 - `--text-muted`: `#A3A3A3` (metadata)
 - `--accent-primary`: `#FFE600` (Africa Yellow — primary CTA, Hero highlight, active tabs)
+- `--projects-accent`: `#FFF100` (requested Projects showcase canvas)
+- `--projects-grid-line`: `rgba(0, 0, 0, 0.12)` (subtle grid on the fixed Projects canvas)
 - `--accent-hover`: `#E6CF00`
 - `--on-accent`: `#000000` (pure Black text on Yellow/Green/Red badges & buttons)
 - `--accent-cyan`: `#009E1B` (Africa Green — secondary accent slot)
@@ -37,4 +39,4 @@
 
 ## 3. Typography & Motion
 - **Fonts**: `'Big Shoulders Text'`, `'Montserrat'`, `'Source Sans 3'`, `'JetBrains Mono'`.
-- **Motion**: All scroll-driven animations (Hero sticky curtain, Projects 5-card C-curve & split-wing exit, Skills diamond constellation fan-out) remain intact and honor `@media (prefers-reduced-motion: reduce)`.
+- **Motion**: Scroll-driven animations (Hero sticky curtain, Projects showcase, Skills brand reveal) honor `@media (prefers-reduced-motion: reduce)`.

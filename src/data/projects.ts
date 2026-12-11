@@ -14,13 +14,6 @@ export interface ProjectItem {
   githubUrl: string;
 }
 
-export const projectCategories: Array<'All' | ProjectCategory> = [
-  'All',
-  'React',
-  'UI/UX',
-  'Full-Stack',
-];
-
 export const projects: ProjectItem[] = [
   {
     id: 'project-1',

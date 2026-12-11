@@ -5,6 +5,9 @@
 ## 1. Navigation Bar (`Navbar` — Minimal Floating + Slide Drawer)
 - **Inspiration**: `messi.com/en/` top-left `MENU` trigger + slide-out full-height gradient drawer + top-right compact utility actions.
 - **Left**: `MENU` toggle button + `YHA.dev` monogram (opens a sleek `100vh` vertical slide-over navigation drawer with rose-pink gradient `linear-gradient(to bottom, rgba(226,132,165,0.95), rgba(13,12,13,0.98))` or dark obsidian backdrop).
+- **Positioning**: Fixed to the top of the viewport, overlays page sections, and does not reserve layout space.
+- **Scroll State**: At the top of the page, the navbar background and border are transparent. After scrolling, a rounded translucent light-gray glass surface appears with monochrome dark text and controls.
+- **Proverb Contrast**: While the white Burmese Proverb section is active, the Navbar uses a light glass surface and dark controls, including when the site theme is dark.
 - **Center (Desktop)**: Clean uppercase tracked links (`ABOUT`, `EXPERIENCE`, `PROJECTS`, `STACK`, `CONTACT`) for instant recruiter scanning.
 - **Right Actions**:
   - Theme toggle (`Dark` / `Light`)
@@ -14,34 +17,34 @@
 
 ### Section 1: Cinematic Hero (`#hero`)
 - **Inspiration**: Full-viewport `.tota_pagina` hero with wide-tracked first name (`L I O N E L`), massive bold statement (`M E S S I`), and giant `Big Shoulders Text` background numeral/watermark (`10` -> `DEV` or `01`).
-- **Scroll Behavior (Sticky Curtain)**: Hero stays pinned (`md:sticky md:top-16 md:z-0`) while the content layer below (`z-10`, opaque `--bg-primary` with subtle top border, no upward drop shadow) slides upward to cover it, accompanied by a subtle fade & scale-down on scroll (disabled when `prefers-reduced-motion: reduce)`).
+- **Scroll Behavior**: Hero scrolls normally beneath the fixed Navbar. Its content starts below the overlay, and the section fills the viewport on desktop.
 - **Elements**:
-  - Background: Deep obsidian gradient + subtle geometric grid/radial spotlight + oversized `Big Shoulders Text` watermark (`YE HTET` / `DEV`)
+  - Background: Flat black canvas with the portrait visual and an oversized white `Big Shoulders Text` watermark (`YE HTET` / `DEV`); no color gradients or Africa palette accents.
   - Wide-tracked uppercase eyebrow: `Y E   H T E T   A U N G`
-  - Massive H1 (`Montserrat` / `Big Shoulders Text`): `FRONTEND DEVELOPER` (with rose-pink `#E284A5` highlight strip)
+  - Massive H1 (`Montserrat` / `Big Shoulders Text`): `FRONTEND DEVELOPER` in white.
   - Concise engineering pitch (2 lines)
-  - CTAs: `VIEW PROJECTS` (`#E284A5` primary) + `DOWNLOAD CV` (crisp secondary)
+  - CTAs: `VIEW PROJECTS` + `DOWNLOAD CV` with white text and monochrome surfaces.
   - Social icons row (`GitHub`, `LinkedIn`, `Email`)
 
-### Section 2: Spotlight Cards Strip (`#spotlight` inside Hero/Experience transition)
-- **Inspiration**: The 3-column frosted dark `.caixa-partidos` ("Next Match" / Highlights) strip with the elevated center card (`scale(1.04)` on desktop) and solid `#E284A5` top header block.
-- **Portfolio Adaptation**: **3 Career & Availability Spotlights**:
-  1. Left card: **Current Focus** (`React` + `TypeScript` SPA architecture)
-  2. Center elevated card (highlighted): **Target Role** (`Open to Work` — Frontend / React Developer)
-  3. Right card: **Code Standards** (`WCAG AA` + `Responsive` + `Clean Data Layer`)
+### Section 2: Skills Marquee
+- Full-width skill-icon marquee at the bottom of the Hero, using the Navbar's translucent light glass background and dark icons/text. It moves right to left; reduced-motion users can start or pause it manually.
+
+### Interlude: Burmese Proverb (`#proverb`)
+- A centered full-viewport-height section directly after the Hero, sticky beneath the navbar with a white background, quotation icon, oversized Burmese proverb, and a concise explanation. The Projects surface overlays it while scrolling.
+- The proverb and supporting copy live in `src/data/proverb.ts`.
 
 ### Section 3: Featured Projects (`#projects`)
-- **Inspiration**: Borderless split-arc showcase pairing a scroll-driven C-curve project arc on the left with a stationary editorial detail panel on the right.
+- **Inspiration**: Fixed bright yellow (`#FFF100`) grid canvas with the active project name and description on one side, and its image with compact technology boxes on the other.
 - **Layout & Scroll Mechanics**:
   - **Sticky Viewport Lock (`lg:sticky lg:top-16 lg:h-[calc(100vh-4rem)]`)**: Section expands to `100vh - 4rem + (N - 1) * 40vh + 65vh` scroll runway on desktop so the showcase locks cleanly below the navbar without outer or right-panel card borders.
-  - **Left Column (`lg:col-span-6`)**: 5-card curved C-arc (`offset -2..+2`, compact `515px` height). During the project-cycling phase, only the left arc rotates through projects `1..N` with full opacity (`opacity: 1`).
-  - **Right Column (`lg:col-span-6`)**: Borderless stationary panel displaying the `Projects` heading, description, category filter tabs (`All`, `React`, `UI/UX`, `Full-Stack`), and the active project's details, tech stack, and `Live Demo` / `GitHub` links.
-  - **Split-Wing Exit Transition**: Once the final project finishes, the left card column swings/rotates upward-left (`-36vw`, `-24deg`) and the right text column swings/rotates upward-right (`+36vw`, `+24deg`) before fading out, revealing the `#skills` constellation bursting outward up the center (`lg:-mt-[calc(165vh-4rem)]`).
-  - **Mobile (`< 1024px`)**: Stacks cleanly with heading/filters on top and full project cards below without arc offsets.
+  - Scrolling cycles through the project name, description, image, and technology boxes together; horizontal progress segments remain visible and can be selected directly.
+  - The project canvas and showcase stay pinned during the final 65vh; `#skills` overlays them from below instead of the projects fading or moving away (`lg:-mt-[65vh]`).
+  - On mobile, the image and text stack vertically and progress segments can select projects.
 
-### Section 4: Skills Constellation (`#skills`)
-- **Inspiration**: Organic floating diamond (`rotate(45deg)`) and upright rounded-square skill constellation matching the user's wireframe, with counter-rotated crisp horizontal labels (`-rotate-45`).
-- **Radial Fan-Out Entrance**: As `#projects` splits left and right, `#skills` tiles burst outward from bottom-center (`50%, 88%`) into their staggered constellation positions (`React` pink diamond, `TypeScript` cyan diamond, `Tailwind`, `Zustand`, `REST APIs`, `Vite`, `WCAG AA`, etc.), with hover/click inspecting each skill's summary.
+### Section 4: Skills Brand Reveal (`#skills`)
+- **Background**: Full-bleed `/images/profile/animation_girl.jpg` with no color overlay.
+- **Navbar layering**: The full-viewport sticky canvas starts at the top of the viewport, beneath the fixed Navbar. Oversized letters continue behind the Navbar rather than being clipped at its lower edge.
+- **Scroll Motion**: The yellow `YHAUNG.DEV` wordmark emerges from the right, moves left, and scales up as the section scrolls into view. The previous skill tiles and cards are removed.
 
 ### Section 5: About / Engineering Brand (`#about`)
 - **Inspiration**: `THE MESSI BRAND` full-width split statement block highlighting core values (`excellence, precision, humility` -> `clean code, performance, accessibility`).

@@ -11,6 +11,69 @@ export interface ExperienceItem {
   tech: string[];
 }
 
+export type ExperienceHighlightAccent = 'green' | 'yellow' | 'red';
+
+export interface ExperienceHighlight {
+  id: string;
+  company: string;
+  role: string;
+  summary: string;
+  details: string[];
+  tags: string[];
+  accent: ExperienceHighlightAccent;
+}
+
+export const experienceHighlights: ExperienceHighlight[] = [
+  {
+    id: 'money-transfer',
+    company: 'Money Transfer Service',
+    role: 'Dashboard & Mobile App',
+    summary: 'Built a management dashboard and a mobile experience for end users.',
+    details: [
+      'Wrapped the end-user experience with React Native and published the app on Google Play.',
+      'Around 150 users currently use the app.',
+    ],
+    tags: ['React Native', 'Google Play', '~150 users'],
+    accent: 'yellow',
+  },
+  {
+    id: 'delivery-management',
+    company: 'Delivery Company',
+    role: 'Management Dashboard',
+    summary: 'Built a management dashboard for a delivery company.',
+    details: [],
+    tags: ['Dashboard', 'Delivery Operations'],
+    accent: 'green',
+  },
+  {
+    id: 'global-wave',
+    company: 'Global Wave',
+    role: 'Jira Forge App Developer',
+    summary: 'Building and maintaining Jira Forge apps for team management for over a year.',
+    details: [],
+    tags: ['Jira Forge', 'Team Management', '1+ year'],
+    accent: 'red',
+  },
+  {
+    id: 'global-wave-n8n',
+    company: 'Global Wave',
+    role: 'Jira Forge App Developer',
+    summary: 'Building and maintaining Jira Forge apps for team management for over a year.',
+    details: [],
+    tags: ['Jira Forge', 'Team Management', '1+ year'],
+    accent: 'red',
+  },
+  {
+    id: 'bib',
+    company: 'BIB Company',
+    role: 'Customer Service & Software Tester',
+    summary: 'Worked in customer service and software testing.',
+    details: [],
+    tags: ['Customer Service', 'Software Testing'],
+    accent: 'yellow',
+  },
+];
+
 export const experiences: ExperienceItem[] = [
   {
     id: 'exp-1',
